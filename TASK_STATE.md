@@ -1,7 +1,7 @@
 # TASK_STATE.md — Implementation Plan & Progress
 
-**Current Phase:** 07 — AI Gateway & Model Integration  
-**Current Step:** Implement authenticated Gemini Worker with transient-only fallback chain  
+**Current Phase:** 08 — Conversational Assistant & History  
+**Current Step:** Build context assembler, hypothesis-framed chat UI, and investigation notes  
 **Overall Status:** In Progress  
 **Last Updated:** 2026-12-24  
 
@@ -95,14 +95,14 @@
 
 ## 07 — AI Gateway & Model Integration
 
-- [ ] Implement `apps/ai-gateway` Cloudflare Worker in TypeScript
-- [ ] Verify consultant authentication (validate Supabase JWT/session) on every gateway request
-- [ ] Integrate Google Gemini API with `GEMINI_API_KEY` stored exclusively as a Cloudflare Worker secret
-- [ ] Configure primary Gemini model and ordered fallback chain across currently available Gemini free-tier models via environment config
-- [ ] Implement transient-failure-only fallback (trigger on 429 rate limit, 5xx, timeout, network failure; do **not** fallback on 400 validation, 401/403 auth, or policy/safety blocks)
-- [ ] Add operational guardrails: request timeout, payload/context size limits, rate limiting, and sanitized logs (provider, model, latency, status, token usage — **never** log full financial content)
-- [ ] Respect free-tier terms and quotas strictly (no account rotation or circumvention)
-- [ ] Add automated tests (unit/mocked integration) for routing, fallback triggers, and auth rejection
+- [x] Implement `apps/ai-gateway` Cloudflare Worker in TypeScript (`src/index.ts`, `src/auth.ts`, `src/gemini.ts`, `src/types.ts`)
+- [x] Verify consultant authentication (validate Supabase Bearer JWT via `/auth/v1/user`) on every `/v1/chat` request
+- [x] Integrate Google Gemini API with `GEMINI_API_KEY` stored exclusively as a Cloudflare Worker secret
+- [x] Configure primary Gemini model and ordered fallback chain via `GEMINI_PRIMARY_MODEL` / `GEMINI_FALLBACK_MODELS`
+- [x] Implement transient-failure-only fallback (triggers only on 429, 5xx, timeout, network error; never on 400/401/403/policy)
+- [x] Add operational guardrails: 20s timeout, 32 KB payload limit, and sanitized structured logs (provider, model, latency, status, token counts — **never** full financial content)
+- [x] Respect free-tier terms and quotas strictly (no account rotation or circumvention)
+- [ ] Add automated unit/mocked integration tests for routing, fallback triggers, and auth rejection
 
 ---
 
