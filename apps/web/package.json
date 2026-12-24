@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@longscale/financial-engine": "*",
+    "@supabase/supabase-js": "^2.121.0",
     "framer-motion": "^15.0.3",
     "lucide-react": "^1.96.0",
     "next": "^15.2.4",

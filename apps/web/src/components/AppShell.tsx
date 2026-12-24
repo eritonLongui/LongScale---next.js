@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { Download, FileSpreadsheet, Sparkles, Upload } from "lucide-react";
 import { FloatingHeader } from "@/components/FloatingHeader";
+import { useAuth } from "@/components/AuthProvider";
+import { LoginScreen } from "@/components/LoginScreen";
 import { SegmentedControl, type SegmentOption } from "@/components/SegmentedControl";
 import { KpiGrid } from "@/components/KpiGrid";
 import { ChartsGrid } from "@/components/ChartsGrid";
@@ -59,6 +61,7 @@ const PAGE_COPY: Record<NavTabId, { title: string; subtitle: string; action: str
 };
 
 export function AppShell() {
+  const { configured, loading, user, signOut } = useAuth();
   const [activeTab, setActiveTab] = useState<NavTabId>("overview");
   const [metricFilter, setMetricFilter] = useState<MetricFilterId>("revenue");
   const [period, setPeriod] = useState<PeriodId>("90d");
@@ -66,6 +69,18 @@ export function AppShell() {
     visible: false,
     message: "",
   });
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#ECECE7] text-sm text-[#6B7280]">
+        Loading session...
+      </div>
+    );
+  }
+
+  if (configured && !user) {
+    return <LoginScreen />;
+  }
 
   const showToast = (message: string) => {
     setToast({ visible: true, message });
@@ -81,9 +96,18 @@ export function AppShell() {
         onNewAction={() => showToast("Action queued: New company draft (mock).")}
         onSearchClick={() => showToast("Quick search (⌘K) will be wired in Stage 04.")}
         onNotificationsClick={() => showToast("2 diagnostics are waiting for review.")}
+        onSignOut={configured && user ? () => void signOut() : undefined}
+        userEmail={user?.email ?? null}
       />
 
       <main className="mx-auto max-w-[1360px] px-4 pt-8 sm:px-6 lg:px-8">
+        {!configured && (
+          <div className="mb-6 rounded-2xl border border-[#5B21B6]/20 bg-[#F3EFFF] px-4 py-2.5 text-xs text-[#4C1D95]">
+            Preview mode: Supabase env vars are not set yet. Configure{" "}
+            <code className="font-semibold">apps/web/.env.local</code> to enable consultant sign-in
+            and live persistence.
+          </div>
+        )}
         {/* Page Header */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>

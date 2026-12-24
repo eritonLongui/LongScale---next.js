@@ -1,0 +1,14 @@
+# Supabase local configuration for LongScale MVP
+# Run `supabase link --project-ref <ref>` and `supabase db push` once your project is created.
+
+project_id = "longscale"
+
+[auth]
+# Single-consultant internal MVP: disable public sign-ups in production.
+enable_signup = false
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000"]
+
+[storage]
+enabled = true
+file_size_limit = "10MiB"

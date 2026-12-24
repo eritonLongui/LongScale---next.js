@@ -1,7 +1,7 @@
 # TASK_STATE.md — Implementation Plan & Progress
 
-**Current Phase:** 03 — Supabase, Authentication & Security  
-**Current Step:** Create/link Supabase project and initialize migrations structure  
+**Current Phase:** 04 — Company Registration & Diagnostic Form (Stage 03 code complete; live Supabase link pending user credentials)  
+**Current Step:** Build Company CRUD UI & diagnostic form schema/exports  
 **Overall Status:** In Progress  
 **Last Updated:** 2026-12-24  
 
@@ -42,18 +42,18 @@
 
 ## 03 — Supabase, Authentication & Security
 
-- [ ] Create/link Supabase project and initialize `supabase/migrations` structure
-- [ ] Document required env vars in `.env.example` (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`; keep `SUPABASE_SERVICE_ROLE_KEY` server-only and never in client bundle)
-- [ ] Design and apply initial SQL migrations:
-  - [ ] `companies` (profile fields: name, segment, business_model, revenue, team_size, operation_notes, `user_id`)
-  - [ ] `diagnostic_imports` & `diagnostic_responses` (versioned form data, raw/reviewed state, `user_id`)
-  - [ ] `dre_imports`, `dre_lines`, & `account_mappings` (imported periods, raw accounts, mapped categories, validation status, `user_id`)
-  - [ ] `financial_snapshots` / computed indicator cache if needed (`user_id`)
-  - [ ] `conversations`, `messages`, & `investigation_notes` (hypotheses, findings, `user_id`)
-- [ ] Enable Row Level Security (RLS) on all tables with policies restricted to `auth.uid() = user_id`
-- [ ] Configure private Supabase Storage bucket(s) for uploaded CSV/XLSX files with owner-only RLS policies
-- [ ] Implement Supabase Auth in `apps/web` (login page, session handling, protected app shell, logout; restrict sign-up for single-consultant MVP)
-- [ ] Verify RLS isolation and ensure zero secrets leak into client build
+- [x] Initialize `supabase/config.toml` and `supabase/migrations` structure
+- [x] Document required env vars in `.env.example` (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`; keep `SUPABASE_SERVICE_ROLE_KEY` server-only and never in client bundle)
+- [x] Design initial SQL migration (`supabase/migrations/20261224000000_initial_schema.sql`):
+  - [x] `companies` (profile fields: name, segment, business_model, revenue, team_size, operation_notes, `user_id`)
+  - [x] `diagnostic_imports` & `diagnostic_responses` (versioned form data, raw/reviewed state, `user_id`)
+  - [x] `dre_imports`, `dre_lines`, & `account_mappings` (imported periods, raw accounts, mapped categories, validation status, `user_id`)
+  - [x] `financial_snapshots` / computed indicator cache if needed (`user_id`)
+  - [x] `conversations`, `messages`, & `investigation_notes` (hypotheses, findings, `user_id`)
+- [x] Enable Row Level Security (RLS) on all tables with policies restricted to `auth.uid() = user_id`
+- [x] Configure private Supabase Storage bucket (`client-files`) with owner-only RLS policies
+- [x] Implement Supabase Auth in `apps/web` (`AuthProvider`, `LoginScreen`, protected `AppShell`, logout; public sign-up disabled in `supabase/config.toml`)
+- [ ] Link live Supabase project, fill `apps/web/.env.local`, push migration, and verify RLS isolation with a real consultant account
 
 ---
 

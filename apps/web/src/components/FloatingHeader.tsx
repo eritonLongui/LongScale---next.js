@@ -8,6 +8,7 @@ import {
   ClipboardList,
   FileSpreadsheet,
   LayoutDashboard,
+  LogOut,
   Plus,
   Search,
   Sparkles,
@@ -28,6 +29,8 @@ interface FloatingHeaderProps {
   onNewAction: () => void;
   onSearchClick: () => void;
   onNotificationsClick: () => void;
+  onSignOut?: () => void;
+  userEmail?: string | null;
 }
 
 export function FloatingHeader({
@@ -36,6 +39,8 @@ export function FloatingHeader({
   onNewAction,
   onSearchClick,
   onNotificationsClick,
+  onSignOut,
+  userEmail,
 }: FloatingHeaderProps) {
   const [scrolled, setScrolled] = useState(false);
 
@@ -136,11 +141,23 @@ export function FloatingHeader({
           </button>
 
           <div
-            title="Consultant"
+            title={userEmail ?? "Consultant (Preview Mode)"}
             className="flex h-9 w-9 items-center justify-center rounded-full bg-[#111111] text-xs font-semibold text-white shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
           >
-            CN
+            {userEmail ? userEmail.slice(0, 2).toUpperCase() : "CN"}
           </div>
+
+          {onSignOut && (
+            <button
+              type="button"
+              onClick={onSignOut}
+              aria-label="Sign out"
+              title="Sign out"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#6B7280] shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition hover:bg-[#F4F4F0] hover:text-[#111111]"
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
+          )}
 
           <button
             type="button"
