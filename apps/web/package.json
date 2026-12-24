@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@longscale/financial-engine": "*",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.96.0",
     "next": "^15.2.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

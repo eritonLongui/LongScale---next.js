@@ -1,7 +1,7 @@
 # TASK_STATE.md — Implementation Plan & Progress
 
-**Current Phase:** 02 — Base UI, Design System & Navigation Shell  
-**Current Step:** Configure design tokens and build floating top header with sliding active tab  
+**Current Phase:** 03 — Supabase, Authentication & Security  
+**Current Step:** Create/link Supabase project and initialize migrations structure  
 **Overall Status:** In Progress  
 **Last Updated:** 2026-12-24  
 
@@ -25,18 +25,18 @@
 
 > Built with **mock/static data** before backend and business-logic integrations so visual polish, layout, and navigation are locked early (see `CONTEXT.md` Section 5).
 
-- [ ] Configure design tokens & theme in `apps/web` (off-white `#ECECE7` canvas, `#FFFFFF` cards with `20px–24px` radius, primary deep purple `#5B21B6`/`#4C1D95`, `#111111` primary text, medium-gray secondary text)
-- [ ] Build floating sticky top header with top/side margins, semi-transparent backdrop blur on scroll, and 3 aligned blocks:
-  - [ ] Left: circular primary-purple logo + project name/subtitle
-  - [ ] Center: white pill nav container (`rounded-full`, `shadow-[0_8px_30px_rgba(0,0,0,0.06)]`) with icon tabs and optional numeric badges
-  - [ ] Right: compact pill search (`⌘K`), circular icon buttons (notifications with badge), user avatar, and primary purple `+ New` button
-- [ ] Implement smooth sliding active-tab indicator (`layoutId` via Framer Motion or CSS `transform`/`width` at `300ms cubic-bezier(0.22, 1, 0.36, 1)`)
-- [ ] Build reusable page shell (large title, subtle subtitle, right-aligned secondary action button)
-- [ ] Build segmented pill controls (internal metric/filter tabs on left + period selector on right) with interactive visual state switching
-- [ ] Build 4-card KPI grid (1st card inverted with primary purple background and white text; remaining 3 in white) using mock data
-- [ ] Build asymmetric 2-column chart grid (~2/3 left smooth area/line chart container, ~1/3 right rounded vertical bar chart highlighting latest bar in purple) with mock data and hover tooltips
-- [ ] Build floating dark/deep-purple bottom-center pill toast component (icon, short message, undo action)
-- [ ] Wire client-side tab navigation across placeholder routes/views (Overview/Dashboard, Companies, Diagnostics, DRE, Assistant) with static mock data
+- [x] Configure design tokens & theme in `apps/web` (off-white `#ECECE7` canvas, `#FFFFFF` cards with `20px–24px` radius, primary deep purple `#5B21B6`/`#4C1D95`, `#111111` primary text, medium-gray secondary text)
+- [x] Build floating sticky top header with top/side margins, semi-transparent backdrop blur on scroll, and 3 aligned blocks:
+  - [x] Left: circular primary-purple logo + project name/subtitle
+  - [x] Center: white pill nav container (`rounded-full`, `shadow-[0_8px_30px_rgba(0,0,0,0.06)]`) with icon tabs and optional numeric badges
+  - [x] Right: compact pill search (`⌘K`), circular icon buttons (notifications with badge), user avatar, and primary purple `+ New` button
+- [x] Implement smooth sliding active-tab indicator (`layoutId` via Framer Motion or CSS `transform`/`width` at `300ms cubic-bezier(0.22, 1, 0.36, 1)`)
+- [x] Build reusable page shell (large title, subtle subtitle, right-aligned secondary action button)
+- [x] Build segmented pill controls (internal metric/filter tabs on left + period selector on right) with interactive visual state switching
+- [x] Build 4-card KPI grid (1st card inverted with primary purple background and white text; remaining 3 in white) using mock data
+- [x] Build asymmetric 2-column chart grid (~2/3 left smooth area/line chart container, ~1/3 right rounded vertical bar chart highlighting latest bar in purple) with mock data and hover tooltips
+- [x] Build floating dark/deep-purple bottom-center pill toast component (icon, short message, undo action)
+- [x] Wire client-side tab navigation across placeholder routes/views (Overview/Dashboard, Companies, Diagnostics, DRE, Assistant) with static mock data
 
 ---
 

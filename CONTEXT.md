@@ -2,7 +2,7 @@
 
 **Project:** Financial Consulting Assistant (MVP — internal tool)  
 **Last Updated:** 2026-12-24  
-**Current Stage:** Stage 01 complete — ready for Stage 02 (Base UI, Design System & Navigation Shell)  
+**Current Stage:** Stage 02 complete — ready for Stage 03 (Supabase, Authentication & Security)  
 **Source of Truth:** [PRD.md](PRD.md) | [TASK_STATE.md](TASK_STATE.md)  
 
 ---
@@ -90,5 +90,6 @@ Official visual direction for `apps/web`: **high-contrast minimalist editorial**
 ## 7. Current State & Open Notes
 
 - `PRD.md` is finalized for MVP scope.
-- Stage 01 is complete: monorepo initialized with `npm` workspaces (`apps/web`, `apps/ai-gateway`, `packages/financial-engine`), static Next.js export verified, Vitest passing, and TypeScript checks clean.
-- Next up: Stage 02 (Base UI, Design System & Navigation Shell) with mock data before Supabase/backend integrations.
+- Stage 01 complete: monorepo initialized with `npm` workspaces (`apps/web`, `apps/ai-gateway`, `packages/financial-engine`).
+- Stage 02 complete: base UI shell implemented in `apps/web` (`FloatingHeader` with Framer Motion `layoutId` sliding active tab, `SegmentedControl`, `KpiGrid`, `ChartsGrid`, `FloatingToast`, and `AppShell` with mock views for Overview, Companies, Diagnostics, DRE, and Assistant). Static export build and typecheck pass.
+- Next up: Stage 03 (Supabase, Authentication & Security).
