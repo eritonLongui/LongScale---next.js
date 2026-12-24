@@ -1,7 +1,7 @@
 # TASK_STATE.md — Implementation Plan & Progress
 
-**Current Phase:** 06 — Financial Engine & Indicators  
-**Current Step:** Implement deterministic financial calculations and provenance in `packages/financial-engine`  
+**Current Phase:** 07 — AI Gateway & Model Integration  
+**Current Step:** Implement authenticated Gemini Worker with transient-only fallback chain  
 **Overall Status:** In Progress  
 **Last Updated:** 2026-12-24  
 
@@ -85,11 +85,11 @@
 
 ## 06 — Financial Engine & Indicators
 
-- [ ] Implement core deterministic financial calculations in `packages/financial-engine` (zero UI or AI dependencies)
-- [ ] Support partial/incomplete data gracefully (compute available indicators, clearly report missing inputs)
-- [ ] Return full provenance for every indicator (formula inputs + references to source DRE lines/values)
-- [ ] Write comprehensive `vitest` unit tests (standard cases, edge cases, zero/negative denominators, partial data)
-- [ ] Integrate `packages/financial-engine` into `apps/web` company financial view with drill-down to source values
+- [x] Implement core deterministic financial calculations in `packages/financial-engine` (zero UI or AI dependencies)
+- [x] Support partial/incomplete data gracefully (compute available indicators, clearly report missing inputs)
+- [x] Return full provenance for every indicator (formula inputs + references to source DRE lines/values)
+- [x] Write comprehensive `vitest` unit tests (standard cases, edge cases, zero/negative denominators, partial data — 5/5 passing)
+- [x] Integrate `packages/financial-engine` into `apps/web` `DreView` with expandable drill-down to source values
 
 ---
 

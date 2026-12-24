@@ -1,7 +1,11 @@
 "use client";
 
 import { useMemo, useState, type ChangeEvent } from "react";
-import { AlertTriangle, CheckCircle2, Download, Upload } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ChevronDown, Download, Upload } from "lucide-react";
+import {
+  calculateFinancialIndicators,
+  type DreLineInput,
+} from "@longscale/financial-engine";
 import type { CompanyRecord } from "@/lib/companies-store";
 import {
   CANONICAL_DRE_CATEGORIES,
@@ -24,11 +28,26 @@ export function DreView({ companies, savedPeriods, onSavePeriod, onNotify }: Dre
   const [periodLabel, setPeriodLabel] = useState("2026-11");
   const [draftLines, setDraftLines] = useState<DreLineDraft[] | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
+  const [expandedIndicator, setExpandedIndicator] = useState<string | null>(null);
 
   const companyPeriods = useMemo(
     () => savedPeriods.filter((p) => p.companyId === selectedCompanyId),
     [savedPeriods, selectedCompanyId],
   );
+
+  const latestAnalysis = useMemo(() => {
+    const latest = companyPeriods[0];
+    if (!latest) return null;
+    const engineLines: DreLineInput[] = latest.lines
+      .filter((l) => l.category !== "")
+      .map((l) => ({
+        id: l.id,
+        accountName: l.rawAccountName,
+        category: l.category as DreLineInput["category"],
+        amount: l.amount,
+      }));
+    return { periodLabel: latest.periodLabel, analysis: calculateFinancialIndicators(engineLines) };
+  }, [companyPeriods]);
 
   const issues = useMemo(() => {
     if (!draftLines) return [];
@@ -229,6 +248,91 @@ export function DreView({ companies, savedPeriods, onSavePeriod, onNotify }: Dre
           </div>
         )}
       </article>
+
+      {/* Deterministic Indicators with Provenance */}
+      {latestAnalysis && (
+        <article className="rounded-[24px] bg-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
+          <div className="mb-4 flex items-center justify-between gap-2">
+            <div>
+              <h3 className="text-base font-semibold text-[#111111]">
+                Calculated Indicators · {latestAnalysis.periodLabel}
+              </h3>
+              <p className="text-xs text-[#6B7280]">
+                Deterministic output from @longscale/financial-engine v
+                {latestAnalysis.analysis.engineVersion}. Click any card to inspect source lines.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {latestAnalysis.analysis.indicators.map((ind) => {
+              const isOpen = expandedIndicator === ind.id;
+              return (
+                <button
+                  key={ind.id}
+                  type="button"
+                  onClick={() => setExpandedIndicator(isOpen ? null : ind.id)}
+                  className={`flex flex-col rounded-2xl border p-4 text-left transition ${
+                    isOpen
+                      ? "border-[#5B21B6] bg-[#F3EFFF]/60"
+                      : "border-[#ECECE7] bg-[#F9F9F6] hover:border-[#5B21B6]/40"
+                  }`}
+                >
+                  <div className="flex w-full items-center justify-between gap-2">
+                    <span className="text-[11px] font-medium text-[#6B7280]">{ind.label}</span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 text-[#6B7280] transition-transform ${
+                        isOpen ? "rotate-180 text-[#5B21B6]" : ""
+                      }`}
+                    />
+                  </div>
+                  <p className="mt-2 text-lg font-semibold text-[#111111]">
+                    {ind.value === null
+                      ? "N/A"
+                      : ind.unit === "pct"
+                        ? `${ind.value.toFixed(2)}%`
+                        : `R$ ${ind.value.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}`}
+                  </p>
+                  {ind.missingInputs.length > 0 && (
+                    <span className="mt-1 text-[10px] font-medium text-amber-700">
+                      Missing: {ind.missingInputs.join(", ")}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {expandedIndicator && (() => {
+            const active = latestAnalysis.analysis.indicators.find(
+              (i) => i.id === expandedIndicator,
+            );
+            if (!active) return null;
+            return (
+              <div className="mt-4 rounded-2xl bg-[#F4F4F0] p-4 text-xs">
+                <p className="font-semibold text-[#111111]">
+                  {active.label} — Formula: <code>{active.formula}</code>
+                </p>
+                <div className="mt-2 space-y-1">
+                  {active.sources.map((src) => (
+                    <div
+                      key={src.lineId}
+                      className="flex items-center justify-between text-[#6B7280]"
+                    >
+                      <span>
+                        {src.accountName} ({src.category})
+                      </span>
+                      <span className="font-mono text-[#111111]">
+                        {src.amount.toLocaleString("pt-BR", { minimumFractionDigits: 2 })}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
+        </article>
+      )}
 
       {/* Saved Periods */}
       <article className="rounded-[24px] bg-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)]">

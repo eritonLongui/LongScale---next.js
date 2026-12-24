@@ -1,3 +1,6 @@
+export * from "./types.js";
+export * from "./calculator.js";
+
 export interface EngineHealthCheck {
   packageName: "@longscale/financial-engine";
   version: string;
