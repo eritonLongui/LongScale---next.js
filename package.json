@@ -1,0 +1,23 @@
+{
+  "name": "longscale",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Internal Financial Consulting Assistant MVP monorepo",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w apps/web",
+    "dev:gateway": "npm run dev -w apps/ai-gateway",
+    "build": "npm run build -w packages/financial-engine && npm run build -w apps/web && npm run build -w apps/ai-gateway",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test -w packages/financial-engine",
+    "test:e2e": "npm run test:e2e -w apps/web"
+  },
+  "devDependencies": {
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2"
+  }
+}

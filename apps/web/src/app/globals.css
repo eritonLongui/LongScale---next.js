@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #ecece7;
+  --surface-card: #ffffff;
+  --accent-primary: #5b21b6;
+  --accent-primary-dark: #4c1d95;
+  --text-primary: #111111;
+  --text-secondary: #6b7280;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}

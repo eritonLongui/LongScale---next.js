@@ -1,8 +1,8 @@
 # TASK_STATE.md — Implementation Plan & Progress
 
-**Current Phase:** 01 — Project Structure, Next.js & TypeScript  
-**Current Step:** Initialize monorepo and root configuration  
-**Overall Status:** Not Started  
+**Current Phase:** 02 — Base UI, Design System & Navigation Shell  
+**Current Step:** Configure design tokens and build floating top header with sliding active tab  
+**Overall Status:** In Progress  
 **Last Updated:** 2026-12-24  
 
 > **Rule for Agents:** Update checkboxes (`[ ]` → `[x]`), `Current Phase`, `Current Step`, and `Last Updated` whenever a task or phase is completed, or before ending a session. Keep `CONTEXT.md` in sync with any architectural, schema, or environment changes.
@@ -11,13 +11,13 @@
 
 ## 01 — Project Structure, Next.js & TypeScript
 
-- [ ] Initialize root `package.json` with `npm` workspaces (`apps/web`, `apps/ai-gateway`, `packages/financial-engine`)
-- [ ] Configure root `.gitignore`, `.env.example`, `tsconfig.base.json`, ESLint, and Prettier
-- [ ] Scaffold `apps/web` with Next.js (App Router, TypeScript) configured for static export (`output: 'export'`) targeting Cloudflare Pages
-- [ ] Scaffold `packages/financial-engine` as a pure TypeScript package with `vitest` configured
-- [ ] Scaffold `apps/ai-gateway` as a TypeScript Cloudflare Worker project (`wrangler.toml`, `tsconfig.json`)
-- [ ] Configure root scripts (`dev`, `build`, `lint`, `typecheck`, `test`) and verify clean build + test run
-- [ ] Add Playwright configuration skeleton in `apps/web` for future E2E tests
+- [x] Initialize root `package.json` with `npm` workspaces (`apps/web`, `apps/ai-gateway`, `packages/financial-engine`)
+- [x] Configure root `.gitignore`, `.env.example`, `tsconfig.base.json`, ESLint, and Prettier
+- [x] Scaffold `apps/web` with Next.js (App Router, TypeScript) configured for static export (`output: 'export'`) targeting Cloudflare Pages
+- [x] Scaffold `packages/financial-engine` as a pure TypeScript package with `vitest` configured
+- [x] Scaffold `apps/ai-gateway` as a TypeScript Cloudflare Worker project (`wrangler.toml`, `tsconfig.json`)
+- [x] Configure root scripts (`dev`, `build`, `lint`, `typecheck`, `test`) and verify clean build + test run
+- [x] Add Playwright configuration skeleton in `apps/web` for future E2E tests
 
 ---
 

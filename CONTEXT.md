@@ -2,7 +2,7 @@
 
 **Project:** Financial Consulting Assistant (MVP — internal tool)  
 **Last Updated:** 2026-12-24  
-**Current Stage:** Pre-implementation (Stage 01 pending)  
+**Current Stage:** Stage 01 complete — ready for Stage 02 (Base UI, Design System & Navigation Shell)  
 **Source of Truth:** [PRD.md](PRD.md) | [TASK_STATE.md](TASK_STATE.md)  
 
 ---
@@ -90,6 +90,5 @@ Official visual direction for `apps/web`: **high-contrast minimalist editorial**
 ## 7. Current State & Open Notes
 
 - `PRD.md` is finalized for MVP scope.
-- `TASK_STATE.md`, `AGENTS.md`, and `CONTEXT.md` are ready for Stage 01 execution.
-- UI shell & design system (Stage 02) is prioritized immediately after project scaffolding and before backend/feature integrations.
-- No code, migrations, or dependencies have been initialized yet.
+- Stage 01 is complete: monorepo initialized with `npm` workspaces (`apps/web`, `apps/ai-gateway`, `packages/financial-engine`), static Next.js export verified, Vitest passing, and TypeScript checks clean.
+- Next up: Stage 02 (Base UI, Design System & Navigation Shell) with mock data before Supabase/backend integrations.
