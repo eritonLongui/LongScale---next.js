@@ -12,6 +12,7 @@ import { FloatingToast } from "@/components/FloatingToast";
 import { CompaniesView } from "@/components/CompaniesView";
 import { DiagnosticsView } from "@/components/DiagnosticsView";
 import { DreView } from "@/components/DreView";
+import { AssistantView } from "@/components/AssistantView";
 import type { DreSavedPeriod } from "@/lib/dre-schema";
 import {
   INITIAL_MOCK_COMPANIES,
@@ -71,7 +72,7 @@ const PAGE_COPY: Record<NavTabId, { title: string; subtitle: string; action: str
 };
 
 export function AppShell() {
-  const { configured, loading, user, signOut } = useAuth();
+  const { configured, loading, session, user, signOut } = useAuth();
   const [activeTab, setActiveTab] = useState<NavTabId>("overview");
   const [metricFilter, setMetricFilter] = useState<MetricFilterId>("revenue");
   const [period, setPeriod] = useState<PeriodId>("90d");
@@ -250,22 +251,12 @@ export function AppShell() {
 
         {/* Assistant View */}
         {activeTab === "assistant" && (
-          <section className="mt-8 rounded-[24px] bg-white p-8 shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#5B21B6] text-white">
-                <Sparkles className="h-5 w-5" />
-              </div>
-              <div>
-                <h2 className="text-base font-semibold text-[#111111]">
-                  Contextual Investigation Assistant
-                </h2>
-                <p className="text-xs text-[#6B7280]">
-                  Powered by Gemini API via Cloudflare AI Gateway (Stages 07–08). Outputs are
-                  hypotheses only.
-                </p>
-              </div>
-            </div>
-          </section>
+          <AssistantView
+            companies={companies}
+            savedDrePeriods={savedDrePeriods}
+            accessToken={session?.access_token ?? null}
+            onNotify={showToast}
+          />
         )}
       </main>
 

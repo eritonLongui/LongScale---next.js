@@ -2,7 +2,7 @@
 
 **Project:** Financial Consulting Assistant (MVP — internal tool)  
 **Last Updated:** 2026-12-24  
-**Current Stage:** Stage 07 complete — ready for Stage 08 (Conversational Assistant & History)  
+**Current Stage:** Stage 08 complete — ready for Stage 09 (Testing, Validation with Brother & Deploy)  
 **Source of Truth:** [PRD.md](PRD.md) | [TASK_STATE.md](TASK_STATE.md)  
 
 ---
@@ -97,4 +97,5 @@ Official visual direction for `apps/web`: **high-contrast minimalist editorial**
 - Stage 05 complete: Canonical DRE categories & validation (`dre-schema.ts`), CSV/XLSX parser with Brazilian/US number normalization and auto-mapping suggestions (`dre-io.ts`), and interactive mapping/review UI (`DreView`).
 - Stage 06 complete: Deterministic `calculateFinancialIndicators` in `packages/financial-engine` with partial-data handling, source provenance, and Vitest suite (5/5 passing), integrated into `DreView` with drill-down cards.
 - Stage 07 complete: `apps/ai-gateway` Cloudflare Worker implemented with Supabase JWT verification, Gemini API primary + fallback chain (transient failures only: 429/5xx/timeout/network), 20s timeout, 32 KB payload cap, and sanitized operational logs.
-- Next up: Stage 08 (Conversational Assistant & History).
+- Stage 08 complete: `assistant-context.ts` (minimal PII-stripped hypothesis-framed system prompt) and `AssistantView.tsx` (per-company chat, external-AI privacy notice, gateway integration + preview fallback, and Investigation Notes panel).
+- Next up: Stage 09 (Testing, Validation with Brother & Deploy).

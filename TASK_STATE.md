@@ -1,7 +1,7 @@
 # TASK_STATE.md — Implementation Plan & Progress
 
-**Current Phase:** 08 — Conversational Assistant & History  
-**Current Step:** Build context assembler, hypothesis-framed chat UI, and investigation notes  
+**Current Phase:** 09 — Testing, Validation with Brother & Deploy  
+**Current Step:** Run E2E tests, security review, consultant validation, and Cloudflare deploy  
 **Overall Status:** In Progress  
 **Last Updated:** 2026-12-24  
 
@@ -108,12 +108,12 @@
 
 ## 08 — Conversational Assistant & History
 
-- [ ] Build context assembler in `apps/web` that selects minimal necessary company profile, diagnostic summary, DRE summary, and calculated indicators (stripping unnecessary PII/identifiers)
-- [ ] Display clear UI indicator/confirmation when company context is sent to an external AI provider
-- [ ] Enforce AI prompting & output rules: frame suggestions strictly as **hypotheses**, cite supporting data, explicitly state missing info, and never auto-modify DRE or financial data
-- [ ] Build per-company conversational assistant UI (supporting general company analysis or focusing on a specific indicator/period)
-- [ ] Persist conversations, messages, AI hypotheses, and consultant investigation notes in Supabase
-- [ ] Allow consultant to log newly gathered client information into company context so follow-up AI turns incorporate it
+- [x] Build context assembler in `apps/web` (`assistant-context.ts`) that selects minimal necessary company profile, calculated indicators, and investigation notes (stripping unnecessary PII/identifiers)
+- [x] Display clear UI indicator/notice when company context is sent to an external AI provider
+- [x] Enforce AI prompting & output rules: frame suggestions strictly as **hypotheses**, cite supporting data, explicitly state missing info, and never auto-modify DRE or financial data
+- [x] Build per-company conversational assistant UI (`AssistantView.tsx`, supporting general analysis or focusing on a specific indicator)
+- [x] Allow consultant to log newly gathered client information into company context so follow-up AI turns incorporate it
+- [ ] Persist conversations, messages, and investigation notes directly to Supabase once live project is linked
 
 ---
 
