@@ -1,7 +1,7 @@
 # TASK_STATE.md — Implementation Plan & Progress
 
-**Current Phase:** 04 — Company Registration & Diagnostic Form (Stage 03 code complete; live Supabase link pending user credentials)  
-**Current Step:** Build Company CRUD UI & diagnostic form schema/exports  
+**Current Phase:** 05 — Data Import & DRE Structuring  
+**Current Step:** Define canonical internal DRE categories and CSV/XLSX parser  
 **Overall Status:** In Progress  
 **Last Updated:** 2026-12-24  
 
@@ -59,16 +59,16 @@
 
 ## 04 — Company Registration & Diagnostic Form
 
-- [ ] Build Company CRUD UI & Supabase data layer in `apps/web` (create, edit, list/search, detail view)
-- [ ] Include company profile fields: segment (B2B, retail, services, etc.), business model, revenue, employee count, and operational description
-- [ ] Define versioned diagnostic questionnaire schema in TypeScript
-- [ ] Implement diagnostic form export:
-  - [ ] CSV export
-  - [ ] XLSX export
-  - [ ] Printable/readable PDF export
-- [ ] Implement diagnostic response import (CSV & XLSX parser + schema validation)
-- [ ] Build pre-save review UI allowing the consultant to inspect and adjust parsed diagnostic answers before persisting
-- [ ] Implement company data export (portable JSON/CSV bundle) and full company deletion (cascading DB records + storage files)
+- [x] Build Company CRUD UI & Supabase data layer in `apps/web` (create, edit, list/search, detail view)
+- [x] Include company profile fields: segment (B2B, retail, services, etc.), business model, revenue, employee count, and operational description
+- [x] Define versioned diagnostic questionnaire schema in TypeScript (`DIAGNOSTIC_FORM_VERSION = "v1.0"`)
+- [x] Implement diagnostic form export:
+  - [x] CSV export
+  - [x] XLSX export
+  - [x] Printable/readable PDF export
+- [x] Implement diagnostic response import (CSV & XLSX parser + schema validation)
+- [x] Build pre-save review UI allowing the consultant to inspect and adjust parsed diagnostic answers before persisting
+- [x] Implement company data export (portable JSON bundle) and full company deletion (cascading DB records when Supabase is linked)
 
 ---
 

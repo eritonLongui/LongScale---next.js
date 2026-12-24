@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Download, FileSpreadsheet, Sparkles, Upload } from "lucide-react";
 import { FloatingHeader } from "@/components/FloatingHeader";
 import { useAuth } from "@/components/AuthProvider";
@@ -9,12 +9,20 @@ import { SegmentedControl, type SegmentOption } from "@/components/SegmentedCont
 import { KpiGrid } from "@/components/KpiGrid";
 import { ChartsGrid } from "@/components/ChartsGrid";
 import { FloatingToast } from "@/components/FloatingToast";
+import { CompaniesView } from "@/components/CompaniesView";
+import { DiagnosticsView } from "@/components/DiagnosticsView";
+import {
+  INITIAL_MOCK_COMPANIES,
+  deleteCompany,
+  listCompanies,
+  saveCompany,
+  type CompanyInput,
+  type CompanyRecord,
+} from "@/lib/companies-store";
 import {
   AREA_SERIES_BY_PERIOD,
   BAR_SERIES_BY_PERIOD,
   KPI_BY_FILTER,
-  MOCK_COMPANIES,
-  MOCK_DIAGNOSTICS,
   type MetricFilterId,
   type NavTabId,
   type PeriodId,
@@ -65,10 +73,61 @@ export function AppShell() {
   const [activeTab, setActiveTab] = useState<NavTabId>("overview");
   const [metricFilter, setMetricFilter] = useState<MetricFilterId>("revenue");
   const [period, setPeriod] = useState<PeriodId>("90d");
+  const [companies, setCompanies] = useState<CompanyRecord[]>(INITIAL_MOCK_COMPANIES);
   const [toast, setToast] = useState<{ visible: boolean; message: string }>({
     visible: false,
     message: "",
   });
+
+  useEffect(() => {
+    if (!configured || !user) return;
+    listCompanies()
+      .then((rows) => {
+        if (rows) setCompanies(rows);
+      })
+      .catch(() => {
+        setToast({ visible: true, message: "Could not load companies from Supabase." });
+      });
+  }, [configured, user]);
+
+  const handleSaveCompany = async (input: CompanyInput, existingId?: string) => {
+    if (configured && user) {
+      const saved = await saveCompany(input, existingId);
+      if (saved) {
+        setCompanies((prev) =>
+          existingId
+            ? prev.map((c) => (c.id === existingId ? saved : c))
+            : [saved, ...prev],
+        );
+        showToast(existingId ? `Updated ${saved.name}.` : `Created ${saved.name}.`);
+        return;
+      }
+    }
+
+    const now = new Date().toISOString().slice(0, 10);
+    if (existingId) {
+      setCompanies((prev) =>
+        prev.map((c) => (c.id === existingId ? { ...c, ...input, updatedAt: now } : c)),
+      );
+      showToast(`Updated ${input.name} (local preview).`);
+    } else {
+      const next: CompanyRecord = {
+        ...input,
+        id: `comp-${Date.now()}`,
+        updatedAt: now,
+      };
+      setCompanies((prev) => [next, ...prev]);
+      showToast(`Created ${input.name} (local preview).`);
+    }
+  };
+
+  const handleDeleteCompany = async (company: CompanyRecord) => {
+    if (configured && user) {
+      await deleteCompany(company.id);
+    }
+    setCompanies((prev) => prev.filter((c) => c.id !== company.id));
+    showToast(`Deleted ${company.name}.`);
+  };
 
   if (loading) {
     return (
@@ -163,52 +222,17 @@ export function AppShell() {
 
         {/* Companies View */}
         {activeTab === "companies" && (
-          <section className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {MOCK_COMPANIES.map((company) => (
-              <article
-                key={company.id}
-                className="flex flex-col justify-between rounded-[24px] bg-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)]"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h2 className="text-base font-semibold text-[#111111]">{company.name}</h2>
-                    <p className="mt-0.5 text-xs text-[#6B7280]">
-                      {company.segment} · {company.teamSize} employees
-                    </p>
-                  </div>
-                  <span className="rounded-full bg-[#F3EFFF] px-3 py-1 text-[11px] font-semibold text-[#5B21B6]">
-                    {company.status}
-                  </span>
-                </div>
-                <div className="mt-6 flex items-center justify-between border-t border-[#ECECE7] pt-4 text-xs">
-                  <span className="text-[#6B7280]">Reported revenue</span>
-                  <span className="font-semibold text-[#111111]">{company.revenue}</span>
-                </div>
-              </article>
-            ))}
-          </section>
+          <CompaniesView
+            companies={companies}
+            onSave={handleSaveCompany}
+            onDelete={handleDeleteCompany}
+            onNotify={showToast}
+          />
         )}
 
         {/* Diagnostics View */}
         {activeTab === "diagnostics" && (
-          <section className="mt-8 space-y-4">
-            {MOCK_DIAGNOSTICS.map((item) => (
-              <article
-                key={item.id}
-                className="flex flex-col justify-between gap-3 rounded-[24px] bg-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)] sm:flex-row sm:items-center"
-              >
-                <div>
-                  <h2 className="text-base font-semibold text-[#111111]">{item.company}</h2>
-                  <p className="mt-0.5 text-xs text-[#6B7280]">
-                    Form {item.version} · Updated {item.updatedAt}
-                  </p>
-                </div>
-                <span className="w-fit rounded-full bg-[#F4F4F0] px-3 py-1 text-[11px] font-semibold text-[#111111]">
-                  {item.status}
-                </span>
-              </article>
-            ))}
-          </section>
+          <DiagnosticsView companies={companies} onNotify={showToast} />
         )}
 
         {/* DRE View */}
