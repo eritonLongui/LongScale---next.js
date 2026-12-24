@@ -126,3 +126,17 @@
 - [ ] Deploy `apps/web` static export to Cloudflare Pages and apply production Supabase migrations
 - [ ] Verify production smoke test (auth, DB persistence, AI gateway primary + fallback behavior)
 - [ ] Update `CONTEXT.md` and mark `TASK_STATE.md` MVP complete
+
+---
+
+## 10 — App Localization to Portuguese (pt-BR)
+
+> Keep **code, identifiers, comments, and git commits in English**; translate only **user-facing UI copy** to Brazilian Portuguese (`pt-BR`).
+
+- [ ] Translate `apps/web/src/app/layout.tsx` (`lang="pt-BR"`, metadata title & description)
+- [ ] Translate navigation tabs, page titles, subtitles, buttons, and toast messages in `FloatingHeader.tsx`, `AppShell.tsx`, and `mock-data.ts`
+- [ ] Translate `LoginScreen.tsx`, `KpiGrid.tsx`, and `ChartsGrid.tsx` labels, hints, and tooltips
+- [ ] Translate `CompaniesView.tsx`, `DiagnosticsView.tsx`, and `diagnostic-schema.ts` user-facing labels/questions (preserving internal keys)
+- [ ] Translate `DreView.tsx` and `dre-schema.ts` category labels & validation messages
+- [ ] Translate `AssistantView.tsx` UI, privacy notice, and default system prompt response language instruction (`Respond in Brazilian Portuguese`)
+- [ ] Verify static export build, typecheck, and visual review across all tabs in `pt-BR`

@@ -44,6 +44,7 @@ The tool **does not replace accounting, auditing, or professional judgment**. Fi
 2. **Client-side Supabase + RLS:** Frontend uses `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` protected by strict RLS (`auth.uid() = user_id`). Service-role keys are never exposed to the browser.
 3. **Human-in-the-Loop:** Imported diagnostics, DRE account mappings, and AI hypotheses always require consultant review before saving or acting.
 4. **Pure Financial Engine:** All formulas, partial-data handling, and source-value provenance live in `packages/financial-engine`.
+5. **Language Convention:** Code, identifiers, comments, docs, and git commits stay in **English**. User-facing app copy will be localized to **Brazilian Portuguese (`pt-BR`)** in Stage 10.
 
 ---
 
