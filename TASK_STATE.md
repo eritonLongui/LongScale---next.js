@@ -1,0 +1,128 @@
+# TASK_STATE.md — Implementation Plan & Progress
+
+**Current Phase:** 01 — Project Structure, Next.js & TypeScript  
+**Current Step:** Initialize monorepo and root configuration  
+**Overall Status:** Not Started  
+**Last Updated:** 2026-12-24  
+
+> **Rule for Agents:** Update checkboxes (`[ ]` → `[x]`), `Current Phase`, `Current Step`, and `Last Updated` whenever a task or phase is completed, or before ending a session. Keep `CONTEXT.md` in sync with any architectural, schema, or environment changes.
+
+---
+
+## 01 — Project Structure, Next.js & TypeScript
+
+- [ ] Initialize root `package.json` with `npm` workspaces (`apps/web`, `apps/ai-gateway`, `packages/financial-engine`)
+- [ ] Configure root `.gitignore`, `.env.example`, `tsconfig.base.json`, ESLint, and Prettier
+- [ ] Scaffold `apps/web` with Next.js (App Router, TypeScript) configured for static export (`output: 'export'`) targeting Cloudflare Pages
+- [ ] Scaffold `packages/financial-engine` as a pure TypeScript package with `vitest` configured
+- [ ] Scaffold `apps/ai-gateway` as a TypeScript Cloudflare Worker project (`wrangler.toml`, `tsconfig.json`)
+- [ ] Configure root scripts (`dev`, `build`, `lint`, `typecheck`, `test`) and verify clean build + test run
+- [ ] Add Playwright configuration skeleton in `apps/web` for future E2E tests
+
+---
+
+## 02 — Base UI, Design System & Navigation Shell
+
+> Built with **mock/static data** before backend and business-logic integrations so visual polish, layout, and navigation are locked early (see `CONTEXT.md` Section 5).
+
+- [ ] Configure design tokens & theme in `apps/web` (off-white `#ECECE7` canvas, `#FFFFFF` cards with `20px–24px` radius, primary deep purple `#5B21B6`/`#4C1D95`, `#111111` primary text, medium-gray secondary text)
+- [ ] Build floating sticky top header with top/side margins, semi-transparent backdrop blur on scroll, and 3 aligned blocks:
+  - [ ] Left: circular primary-purple logo + project name/subtitle
+  - [ ] Center: white pill nav container (`rounded-full`, `shadow-[0_8px_30px_rgba(0,0,0,0.06)]`) with icon tabs and optional numeric badges
+  - [ ] Right: compact pill search (`⌘K`), circular icon buttons (notifications with badge), user avatar, and primary purple `+ New` button
+- [ ] Implement smooth sliding active-tab indicator (`layoutId` via Framer Motion or CSS `transform`/`width` at `300ms cubic-bezier(0.22, 1, 0.36, 1)`)
+- [ ] Build reusable page shell (large title, subtle subtitle, right-aligned secondary action button)
+- [ ] Build segmented pill controls (internal metric/filter tabs on left + period selector on right) with interactive visual state switching
+- [ ] Build 4-card KPI grid (1st card inverted with primary purple background and white text; remaining 3 in white) using mock data
+- [ ] Build asymmetric 2-column chart grid (~2/3 left smooth area/line chart container, ~1/3 right rounded vertical bar chart highlighting latest bar in purple) with mock data and hover tooltips
+- [ ] Build floating dark/deep-purple bottom-center pill toast component (icon, short message, undo action)
+- [ ] Wire client-side tab navigation across placeholder routes/views (Overview/Dashboard, Companies, Diagnostics, DRE, Assistant) with static mock data
+
+---
+
+## 03 — Supabase, Authentication & Security
+
+- [ ] Create/link Supabase project and initialize `supabase/migrations` structure
+- [ ] Document required env vars in `.env.example` (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`; keep `SUPABASE_SERVICE_ROLE_KEY` server-only and never in client bundle)
+- [ ] Design and apply initial SQL migrations:
+  - [ ] `companies` (profile fields: name, segment, business_model, revenue, team_size, operation_notes, `user_id`)
+  - [ ] `diagnostic_imports` & `diagnostic_responses` (versioned form data, raw/reviewed state, `user_id`)
+  - [ ] `dre_imports`, `dre_lines`, & `account_mappings` (imported periods, raw accounts, mapped categories, validation status, `user_id`)
+  - [ ] `financial_snapshots` / computed indicator cache if needed (`user_id`)
+  - [ ] `conversations`, `messages`, & `investigation_notes` (hypotheses, findings, `user_id`)
+- [ ] Enable Row Level Security (RLS) on all tables with policies restricted to `auth.uid() = user_id`
+- [ ] Configure private Supabase Storage bucket(s) for uploaded CSV/XLSX files with owner-only RLS policies
+- [ ] Implement Supabase Auth in `apps/web` (login page, session handling, protected app shell, logout; restrict sign-up for single-consultant MVP)
+- [ ] Verify RLS isolation and ensure zero secrets leak into client build
+
+---
+
+## 04 — Company Registration & Diagnostic Form
+
+- [ ] Build Company CRUD UI & Supabase data layer in `apps/web` (create, edit, list/search, detail view)
+- [ ] Include company profile fields: segment (B2B, retail, services, etc.), business model, revenue, employee count, and operational description
+- [ ] Define versioned diagnostic questionnaire schema in TypeScript
+- [ ] Implement diagnostic form export:
+  - [ ] CSV export
+  - [ ] XLSX export
+  - [ ] Printable/readable PDF export
+- [ ] Implement diagnostic response import (CSV & XLSX parser + schema validation)
+- [ ] Build pre-save review UI allowing the consultant to inspect and adjust parsed diagnostic answers before persisting
+- [ ] Implement company data export (portable JSON/CSV bundle) and full company deletion (cascading DB records + storage files)
+
+---
+
+## 05 — Data Import & DRE Structuring
+
+- [ ] Define canonical internal DRE account structure/categories in TypeScript
+- [ ] Build DRE CSV/XLSX parser and normalizer (handle common separators, currency/number formats, signs, periods)
+- [ ] Build interactive account mapping UI (map imported DRE line items to internal categories; persist reusable mappings)
+- [ ] Implement DRE validation rules (detect unmapped lines, missing totals, sign inconsistencies, duplicate periods)
+- [ ] Build mandatory consultant review step before saving mapped DRE periods to Supabase
+- [ ] Display structured DRE view by company and period
+
+---
+
+## 06 — Financial Engine & Indicators
+
+- [ ] Implement core deterministic financial calculations in `packages/financial-engine` (zero UI or AI dependencies)
+- [ ] Support partial/incomplete data gracefully (compute available indicators, clearly report missing inputs)
+- [ ] Return full provenance for every indicator (formula inputs + references to source DRE lines/values)
+- [ ] Write comprehensive `vitest` unit tests (standard cases, edge cases, zero/negative denominators, partial data)
+- [ ] Integrate `packages/financial-engine` into `apps/web` company financial view with drill-down to source values
+
+---
+
+## 07 — AI Gateway & Model Integration
+
+- [ ] Implement `apps/ai-gateway` Cloudflare Worker in TypeScript
+- [ ] Verify consultant authentication (validate Supabase JWT/session) on every gateway request
+- [ ] Integrate Google Gemini API with `GEMINI_API_KEY` stored exclusively as a Cloudflare Worker secret
+- [ ] Configure primary Gemini model and ordered fallback chain across currently available Gemini free-tier models via environment config
+- [ ] Implement transient-failure-only fallback (trigger on 429 rate limit, 5xx, timeout, network failure; do **not** fallback on 400 validation, 401/403 auth, or policy/safety blocks)
+- [ ] Add operational guardrails: request timeout, payload/context size limits, rate limiting, and sanitized logs (provider, model, latency, status, token usage — **never** log full financial content)
+- [ ] Respect free-tier terms and quotas strictly (no account rotation or circumvention)
+- [ ] Add automated tests (unit/mocked integration) for routing, fallback triggers, and auth rejection
+
+---
+
+## 08 — Conversational Assistant & History
+
+- [ ] Build context assembler in `apps/web` that selects minimal necessary company profile, diagnostic summary, DRE summary, and calculated indicators (stripping unnecessary PII/identifiers)
+- [ ] Display clear UI indicator/confirmation when company context is sent to an external AI provider
+- [ ] Enforce AI prompting & output rules: frame suggestions strictly as **hypotheses**, cite supporting data, explicitly state missing info, and never auto-modify DRE or financial data
+- [ ] Build per-company conversational assistant UI (supporting general company analysis or focusing on a specific indicator/period)
+- [ ] Persist conversations, messages, AI hypotheses, and consultant investigation notes in Supabase
+- [ ] Allow consultant to log newly gathered client information into company context so follow-up AI turns incorporate it
+
+---
+
+## 09 — Testing, Validation with Brother & Deploy
+
+- [ ] Write Playwright E2E tests for critical flows (auth, company CRUD, diagnostic export/import, DRE import/mapping, indicator calculation, AI chat with mocked gateway, export/delete)
+- [ ] Run full security & privacy review (verify RLS, no secrets in git or client bundle, `.env.example` complete, no real client data in fixtures/docs)
+- [ ] Conduct end-to-end validation session with consultant (brother) using a synthetic/realistic test case; log and resolve any usability or calculation issues
+- [ ] Deploy `apps/ai-gateway` to Cloudflare Workers and configure production secrets
+- [ ] Deploy `apps/web` static export to Cloudflare Pages and apply production Supabase migrations
+- [ ] Verify production smoke test (auth, DB persistence, AI gateway primary + fallback behavior)
+- [ ] Update `CONTEXT.md` and mark `TASK_STATE.md` MVP complete
