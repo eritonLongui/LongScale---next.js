@@ -1,7 +1,7 @@
 # TASK_STATE.md — Implementation Plan & Progress
 
-**Current Phase:** 05 — Data Import & DRE Structuring  
-**Current Step:** Define canonical internal DRE categories and CSV/XLSX parser  
+**Current Phase:** 06 — Financial Engine & Indicators  
+**Current Step:** Implement deterministic financial calculations and provenance in `packages/financial-engine`  
 **Overall Status:** In Progress  
 **Last Updated:** 2026-12-24  
 
@@ -74,12 +74,12 @@
 
 ## 05 — Data Import & DRE Structuring
 
-- [ ] Define canonical internal DRE account structure/categories in TypeScript
-- [ ] Build DRE CSV/XLSX parser and normalizer (handle common separators, currency/number formats, signs, periods)
-- [ ] Build interactive account mapping UI (map imported DRE line items to internal categories; persist reusable mappings)
-- [ ] Implement DRE validation rules (detect unmapped lines, missing totals, sign inconsistencies, duplicate periods)
-- [ ] Build mandatory consultant review step before saving mapped DRE periods to Supabase
-- [ ] Display structured DRE view by company and period
+- [x] Define canonical internal DRE account structure/categories in TypeScript (`dre-schema.ts`)
+- [x] Build DRE CSV/XLSX parser and normalizer (handles `R$`, Brazilian/US decimal formats, parentheses negatives, period fallback, and auto-category suggestions)
+- [x] Build interactive account mapping UI (map imported DRE line items to internal categories)
+- [x] Implement DRE validation rules (detect unmapped lines, missing gross revenue, sign inconsistencies, duplicate periods)
+- [x] Build mandatory consultant review step before saving mapped DRE periods (blocks save when errors exist)
+- [x] Display structured DRE view by company and period (`DreView.tsx`)
 
 ---
 

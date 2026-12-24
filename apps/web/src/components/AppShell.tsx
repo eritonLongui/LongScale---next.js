@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Download, FileSpreadsheet, Sparkles, Upload } from "lucide-react";
+import { Download, Sparkles, Upload } from "lucide-react";
 import { FloatingHeader } from "@/components/FloatingHeader";
 import { useAuth } from "@/components/AuthProvider";
 import { LoginScreen } from "@/components/LoginScreen";
@@ -11,6 +11,8 @@ import { ChartsGrid } from "@/components/ChartsGrid";
 import { FloatingToast } from "@/components/FloatingToast";
 import { CompaniesView } from "@/components/CompaniesView";
 import { DiagnosticsView } from "@/components/DiagnosticsView";
+import { DreView } from "@/components/DreView";
+import type { DreSavedPeriod } from "@/lib/dre-schema";
 import {
   INITIAL_MOCK_COMPANIES,
   deleteCompany,
@@ -74,6 +76,7 @@ export function AppShell() {
   const [metricFilter, setMetricFilter] = useState<MetricFilterId>("revenue");
   const [period, setPeriod] = useState<PeriodId>("90d");
   const [companies, setCompanies] = useState<CompanyRecord[]>(INITIAL_MOCK_COMPANIES);
+  const [savedDrePeriods, setSavedDrePeriods] = useState<DreSavedPeriod[]>([]);
   const [toast, setToast] = useState<{ visible: boolean; message: string }>({
     visible: false,
     message: "",
@@ -237,31 +240,12 @@ export function AppShell() {
 
         {/* DRE View */}
         {activeTab === "dre" && (
-          <section className="mt-8 rounded-[24px] bg-white p-8 shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
-            <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F3EFFF] text-[#5B21B6]">
-                  <FileSpreadsheet className="h-5 w-5" />
-                </div>
-                <div>
-                  <h2 className="text-base font-semibold text-[#111111]">
-                    CSV / XLSX DRE Import Workspace
-                  </h2>
-                  <p className="text-xs text-[#6B7280]">
-                    Account mapping, validation rules, and consultant review will connect in Stage
-                    05.
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => showToast("Sample DRE template preview (Stage 05).")}
-                className="rounded-full bg-[#5B21B6] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#4C1D95]"
-              >
-                Preview Mapping
-              </button>
-            </div>
-          </section>
+          <DreView
+            companies={companies}
+            savedPeriods={savedDrePeriods}
+            onSavePeriod={(saved) => setSavedDrePeriods((prev) => [saved, ...prev])}
+            onNotify={showToast}
+          />
         )}
 
         {/* Assistant View */}

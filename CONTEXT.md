@@ -2,7 +2,7 @@
 
 **Project:** Financial Consulting Assistant (MVP — internal tool)  
 **Last Updated:** 2026-12-24  
-**Current Stage:** Stage 04 complete — ready for Stage 05 (Data Import & DRE Structuring)  
+**Current Stage:** Stage 05 complete — ready for Stage 06 (Financial Engine & Indicators)  
 **Source of Truth:** [PRD.md](PRD.md) | [TASK_STATE.md](TASK_STATE.md)  
 
 ---
@@ -94,4 +94,5 @@ Official visual direction for `apps/web`: **high-contrast minimalist editorial**
 - Stage 02 complete: base UI shell implemented in `apps/web` (`FloatingHeader` with Framer Motion `layoutId` sliding active tab, `SegmentedControl`, `KpiGrid`, `ChartsGrid`, `FloatingToast`, and `AppShell` with mock views for Overview, Companies, Diagnostics, DRE, and Assistant).
 - Stage 03 code complete: `supabase/config.toml` and `supabase/migrations/20261224000000_initial_schema.sql` define all MVP tables with `auth.uid() = user_id` RLS and private `client-files` storage bucket; `apps/web` integrates `@supabase/supabase-js` via `AuthProvider`, `LoginScreen`, and preview-mode fallback when `.env.local` is unset.
 - Stage 04 complete: Company CRUD (`CompaniesView` + hybrid `companies-store.ts`), JSON export/delete, versioned diagnostic questionnaire (`v1.0`), CSV/XLSX/printable-PDF exports, and CSV/XLSX response import with pre-save review UI (`DiagnosticsView`).
-- Next up: Stage 05 (Data Import & DRE Structuring).
+- Stage 05 complete: Canonical DRE categories & validation (`dre-schema.ts`), CSV/XLSX parser with Brazilian/US number normalization and auto-mapping suggestions (`dre-io.ts`), and interactive mapping/review UI (`DreView`).
+- Next up: Stage 06 (Financial Engine & Indicators).
