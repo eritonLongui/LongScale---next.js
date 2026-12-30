@@ -50,10 +50,10 @@ export function ChartsGrid({ areaSeries, barSeries, periodLabel }: ChartsGridPro
         <div className="mb-4 flex items-start justify-between gap-4">
           <div>
             <h2 className="text-base font-semibold text-[#111111]">
-              Revenue Trajectory
+              Evolução da Receita
             </h2>
             <p className="text-xs text-[#6B7280]">
-              Mock consolidated series · {periodLabel}
+              Série consolidada (mock) · {periodLabel}
             </p>
           </div>
           {hoveredArea !== null && points[hoveredArea] && (
@@ -144,9 +144,9 @@ export function ChartsGrid({ areaSeries, barSeries, periodLabel }: ChartsGridPro
         <div className="mb-4 flex items-start justify-between gap-2">
           <div>
             <h2 className="text-base font-semibold text-[#111111]">
-              EBITDA Margin
+              Margem EBITDA
             </h2>
-            <p className="text-xs text-[#6B7280]">Latest period highlighted</p>
+            <p className="text-xs text-[#6B7280]">Último período em destaque</p>
           </div>
           {hoveredBar !== null && barSeries[hoveredBar] && (
             <span className="rounded-full bg-[#5B21B6] px-2.5 py-0.5 text-[11px] font-semibold text-white">

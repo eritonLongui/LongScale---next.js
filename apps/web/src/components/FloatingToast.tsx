@@ -37,13 +37,13 @@ export function FloatingToast({
               className="ml-1 inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-[#EDE9FE] transition hover:bg-white/20"
             >
               <Undo2 className="h-3 w-3" />
-              Undo
+              Desfazer
             </button>
           )}
           <button
             type="button"
             onClick={onDismiss}
-            aria-label="Dismiss notification"
+            aria-label="Fechar notificação"
             className="ml-1 text-[11px] text-white/60 transition hover:text-white"
           >
             ✕

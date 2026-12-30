@@ -69,13 +69,13 @@ export function DiagnosticsView({ companies, onNotify }: DiagnosticsViewProps) {
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div>
             <span className="rounded-full bg-[#F3EFFF] px-3 py-1 text-[11px] font-semibold text-[#5B21B6]">
-              Form {DIAGNOSTIC_FORM_VERSION}
+              Formulário {DIAGNOSTIC_FORM_VERSION}
             </span>
             <h2 className="mt-2 text-lg font-semibold text-[#111111]">
-              Export Diagnostic Questionnaire
+              Exportar Questionário de Diagnóstico
             </h2>
             <p className="mt-0.5 text-xs text-[#6B7280]">
-              Download in CSV/XLSX for import later, or open a clean printable PDF version.
+              Baixe em CSV/XLSX para importar depois ou abra a versão imprimível em PDF.
             </p>
           </div>
 
@@ -139,16 +139,16 @@ export function DiagnosticsView({ companies, onNotify }: DiagnosticsViewProps) {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h2 className="text-base font-semibold text-[#111111]">
-              Import Filled Responses (CSV / XLSX)
+              Importar Respostas Preenchidas (CSV / XLSX)
             </h2>
             <p className="mt-0.5 text-xs text-[#6B7280]">
-              All imported answers require consultant review before saving.
+              Todas as respostas importadas exigem revisão do consultor antes de salvar.
             </p>
           </div>
 
           <label className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#2a2a2a]">
             <Upload className="h-3.5 w-3.5" />
-            Choose CSV / XLSX
+            Escolher CSV / XLSX
             <input
               type="file"
               accept=".csv,.xlsx,.xls"
@@ -174,7 +174,7 @@ export function DiagnosticsView({ companies, onNotify }: DiagnosticsViewProps) {
                   }}
                   className="rounded-full bg-[#F4F4F0] px-3.5 py-1.5 text-xs font-semibold text-[#111111]"
                 >
-                  Discard
+                  Descartar
                 </button>
                 <button
                   type="button"
@@ -182,7 +182,7 @@ export function DiagnosticsView({ companies, onNotify }: DiagnosticsViewProps) {
                   className="inline-flex items-center gap-1.5 rounded-full bg-[#5B21B6] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#4C1D95]"
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" />
-                  Confirm & Save
+                  Confirmar e Salvar
                 </button>
               </div>
             </div>

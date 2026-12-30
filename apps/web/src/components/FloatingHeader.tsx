@@ -67,13 +67,13 @@ export function FloatingHeader({
           </div>
           <div className="leading-tight">
             <p className="text-sm font-semibold tracking-tight text-[#111111]">LongScale</p>
-            <p className="text-[11px] font-medium text-[#6B7280]">Financial Advisory</p>
+            <p className="text-[11px] font-medium text-[#6B7280]">Consultoria Financeira</p>
           </div>
         </div>
 
         {/* Center: White pill nav container with shared sliding active indicator */}
         <nav
-          aria-label="Primary navigation"
+          aria-label="Navegação principal"
           className="order-3 flex w-full items-center gap-1 overflow-x-auto rounded-full bg-white p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.06)] lg:order-2 lg:w-auto"
         >
           {NAV_ITEMS.map((item) => {
@@ -124,7 +124,7 @@ export function FloatingHeader({
             className="hidden items-center gap-2 rounded-full bg-white px-3.5 py-2 text-xs text-[#6B7280] shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition hover:text-[#111111] sm:flex"
           >
             <Search className="h-3.5 w-3.5" />
-            <span>Search</span>
+            <span>Buscar</span>
             <kbd className="rounded bg-[#F4F4F0] px-1.5 py-0.5 text-[10px] font-semibold text-[#6B7280]">
               ⌘K
             </kbd>
@@ -133,7 +133,7 @@ export function FloatingHeader({
           <button
             type="button"
             onClick={onNotificationsClick}
-            aria-label="Notifications"
+            aria-label="Notificações"
             className="relative flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#111111] shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition hover:bg-[#F4F4F0]"
           >
             <Bell className="h-4 w-4" />
@@ -141,7 +141,7 @@ export function FloatingHeader({
           </button>
 
           <div
-            title={userEmail ?? "Consultant (Preview Mode)"}
+            title={userEmail ?? "Consultor (Modo Preview)"}
             className="flex h-9 w-9 items-center justify-center rounded-full bg-[#111111] text-xs font-semibold text-white shadow-[0_8px_30px_rgba(0,0,0,0.08)]"
           >
             {userEmail ? userEmail.slice(0, 2).toUpperCase() : "CN"}
@@ -151,8 +151,8 @@ export function FloatingHeader({
             <button
               type="button"
               onClick={onSignOut}
-              aria-label="Sign out"
-              title="Sign out"
+              aria-label="Sair"
+              title="Sair"
               className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#6B7280] shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition hover:bg-[#F4F4F0] hover:text-[#111111]"
             >
               <LogOut className="h-4 w-4" />
@@ -165,7 +165,7 @@ export function FloatingHeader({
             className="flex items-center gap-1.5 rounded-full bg-[#5B21B6] px-4 py-2 text-xs font-semibold text-white shadow-[0_8px_20px_rgba(91,33,182,0.28)] transition hover:bg-[#4C1D95]"
           >
             <Plus className="h-3.5 w-3.5" />
-            <span>New</span>
+            <span>Novo</span>
           </button>
         </div>
       </div>

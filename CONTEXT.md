@@ -1,8 +1,8 @@
 # CONTEXT.md — Living Project Snapshot
 
 **Project:** Financial Consulting Assistant (MVP — internal tool)  
-**Last Updated:** 2026-12-24  
-**Current Stage:** Stage 08 complete — ready for Stage 09 (Testing, Validation with Brother & Deploy)  
+**Last Updated:** 2026-12-30  
+**Current Stage:** Stage 10 complete (pt-BR localization) — remaining: Stage 09 (Testing, Validation & Deploy)  
 **Source of Truth:** [PRD.md](PRD.md) | [TASK_STATE.md](TASK_STATE.md)  
 
 ---
@@ -99,4 +99,5 @@ Official visual direction for `apps/web`: **high-contrast minimalist editorial**
 - Stage 06 complete: Deterministic `calculateFinancialIndicators` in `packages/financial-engine` with partial-data handling, source provenance, and Vitest suite (5/5 passing), integrated into `DreView` with drill-down cards.
 - Stage 07 complete: `apps/ai-gateway` Cloudflare Worker implemented with Supabase JWT verification, Gemini API primary + fallback chain (transient failures only: 429/5xx/timeout/network), 20s timeout, 32 KB payload cap, and sanitized operational logs.
 - Stage 08 complete: `assistant-context.ts` (minimal PII-stripped hypothesis-framed system prompt) and `AssistantView.tsx` (per-company chat, external-AI privacy notice, gateway integration + preview fallback, and Investigation Notes panel).
-- Next up: Stage 09 (Testing, Validation with Brother & Deploy).
+- Stage 10 complete: User-facing UI copy in `apps/web` localized to Brazilian Portuguese (`pt-BR`), including `lang="pt-BR"` and Gemini response-language instruction, while keeping all code/identifiers/commits in English.
+- Remaining: Stage 09 (E2E tests, live Supabase link, validation with brother, and Cloudflare deploy).

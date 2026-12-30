@@ -19,11 +19,11 @@ interface AssistantViewProps {
 }
 
 const FOCUS_OPTIONS = [
-  "General Company Analysis",
-  "Gross Margin",
-  "EBITDA Margin",
-  "Payroll Share",
-  "Operating Costs",
+  "Análise Geral da Empresa",
+  "Margem Bruta",
+  "Margem EBITDA",
+  "Peso da Folha",
+  "Custos Operacionais",
 ];
 
 export function AssistantView({
@@ -213,9 +213,9 @@ export function AssistantView({
         <div className="mt-3 flex items-start gap-2 rounded-2xl bg-[#F4F4F0] px-3.5 py-2.5 text-[11px] text-[#6B7280]">
           <ShieldAlert className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#5B21B6]" />
           <span>
-            Minimal, anonymized company context (segment, indicators, and notes) is sent to Gemini
-            via Cloudflare AI Gateway. AI outputs are <strong>hypotheses only</strong> and never
-            modify DRE records automatically.
+            Um contexto mínimo e anonimizado (segmento, indicadores e notas) é enviado ao Gemini via
+            Cloudflare AI Gateway. As respostas são <strong>apenas hipóteses</strong> e nunca
+            alteram a DRE automaticamente.
           </span>
         </div>
 
@@ -225,10 +225,11 @@ export function AssistantView({
             <div className="flex flex-1 flex-col items-center justify-center rounded-2xl border border-dashed border-[#ECECE7] p-8 text-center">
               <Sparkles className="h-6 w-6 text-[#5B21B6]" />
               <p className="mt-2 text-sm font-semibold text-[#111111]">
-                Ask about {company.name}
+                Pergunte sobre {company.name}
               </p>
               <p className="mt-1 max-w-sm text-xs text-[#6B7280]">
-                Request margin hypotheses, cost drivers to verify, or owner interview questions.
+                Solicite hipóteses de margem, direcionadores de custo para investigar ou perguntas
+                para o empresário.
               </p>
             </div>
           ) : (
@@ -257,7 +258,7 @@ export function AssistantView({
           <input
             value={promptInput}
             onChange={(e) => setPromptInput(e.target.value)}
-            placeholder={`Ask a question about ${focus.toLowerCase()}...`}
+            placeholder={`Faça uma pergunta sobre ${focus.toLowerCase()}...`}
             className="flex-1 rounded-full bg-[#F4F4F0] px-4 py-2.5 text-xs text-[#111111] outline-none focus:ring-2 focus:ring-[#5B21B6]"
           />
           <button
@@ -266,16 +267,16 @@ export function AssistantView({
             className="inline-flex items-center gap-1.5 rounded-full bg-[#5B21B6] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#4C1D95] disabled:opacity-50"
           >
             <Send className="h-3.5 w-3.5" />
-            {sending ? "Thinking..." : "Send"}
+            {sending ? "Analisando..." : "Enviar"}
           </button>
         </form>
       </article>
 
       {/* Investigation Notes Panel (~1/3) */}
       <article className="flex flex-col rounded-[24px] bg-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
-        <h2 className="text-base font-semibold text-[#111111]">Investigation Notes</h2>
+        <h2 className="text-base font-semibold text-[#111111]">Notas de Investigação</h2>
         <p className="mt-0.5 text-xs text-[#6B7280]">
-          Findings logged here are automatically included in follow-up AI turns.
+          Os achados registrados aqui são incluídos automaticamente nas próximas perguntas à IA.
         </p>
 
         <form onSubmit={handleAddNote} className="mt-4 space-y-2">
@@ -285,16 +286,16 @@ export function AssistantView({
             aria-label="Note type"
             className="w-full rounded-full bg-[#F4F4F0] px-3.5 py-2 text-xs font-medium text-[#111111] outline-none focus:ring-2 focus:ring-[#5B21B6]"
           >
-            <option value="finding">Client Finding</option>
-            <option value="hypothesis">Hypothesis</option>
-            <option value="question">Open Question</option>
+            <option value="finding">Achado do Cliente</option>
+            <option value="hypothesis">Hipótese</option>
+            <option value="question">Pergunta em Aberto</option>
           </select>
 
           <textarea
             rows={3}
             value={noteInput}
             onChange={(e) => setNoteInput(e.target.value)}
-            placeholder="Record new info gathered from the client..."
+            placeholder="Registre novas informações obtidas com o cliente..."
             className="w-full rounded-2xl bg-[#F4F4F0] px-3.5 py-2 text-xs text-[#111111] outline-none focus:ring-2 focus:ring-[#5B21B6]"
           />
 
@@ -303,13 +304,13 @@ export function AssistantView({
             className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#111111] px-4 py-2 text-xs font-semibold text-white hover:bg-[#2a2a2a]"
           >
             <Plus className="h-3.5 w-3.5" />
-            Add to Context
+            Adicionar ao Contexto
           </button>
         </form>
 
         <div className="mt-5 space-y-2.5 overflow-y-auto">
           {notes.length === 0 ? (
-            <p className="text-xs text-[#6B7280]">No notes yet for {company.name}.</p>
+            <p className="text-xs text-[#6B7280]">Nenhuma nota registrada para {company.name}.</p>
           ) : (
             notes.map((note) => (
               <div key={note.id} className="rounded-2xl bg-[#F9F9F6] p-3 text-xs">

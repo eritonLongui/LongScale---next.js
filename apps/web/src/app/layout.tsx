@@ -3,8 +3,8 @@ import { AuthProvider } from "@/components/AuthProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "LongScale — Financial Consulting Assistant",
-  description: "Internal financial consulting assistant for SMEs.",
+  title: "LongScale — Assistente de Consultoria Financeira",
+  description: "Assistente interno de consultoria financeira para PMEs.",
 };
 
 export default function RootLayout({
@@ -13,7 +13,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <body className="antialiased">
         <AuthProvider>{children}</AuthProvider>
       </body>

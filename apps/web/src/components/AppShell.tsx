@@ -32,9 +32,9 @@ import {
 } from "@/lib/mock-data";
 
 const METRIC_OPTIONS: SegmentOption<MetricFilterId>[] = [
-  { id: "revenue", label: "Revenue" },
-  { id: "margin", label: "Margins" },
-  { id: "costs", label: "Costs" },
+  { id: "revenue", label: "Receita" },
+  { id: "margin", label: "Margens" },
+  { id: "costs", label: "Custos" },
 ];
 
 const PERIOD_OPTIONS: SegmentOption<PeriodId>[] = [
@@ -45,29 +45,29 @@ const PERIOD_OPTIONS: SegmentOption<PeriodId>[] = [
 
 const PAGE_COPY: Record<NavTabId, { title: string; subtitle: string; action: string }> = {
   overview: {
-    title: "Portfolio Overview",
-    subtitle: "Consolidated snapshot across active SME clients (mock data).",
-    action: "Export snapshot",
+    title: "Visão Geral da Carteira",
+    subtitle: "Resumo consolidado dos clientes PME ativos (dados mockados).",
+    action: "Exportar resumo",
   },
   companies: {
-    title: "Companies",
-    subtitle: "Client profiles, segments, and diagnostic readiness.",
-    action: "Export list",
+    title: "Empresas",
+    subtitle: "Perfis de clientes, segmentos e status do diagnóstico.",
+    action: "Exportar lista",
   },
   diagnostics: {
-    title: "Diagnostics",
-    subtitle: "Versioned questionnaires exported in CSV, XLSX, and PDF.",
-    action: "Download template",
+    title: "Diagnósticos",
+    subtitle: "Questionários versionados exportáveis em CSV, XLSX e PDF.",
+    action: "Baixar modelo",
   },
   dre: {
-    title: "DRE Structuring",
-    subtitle: "Import CSV/XLSX statements, map accounts, and validate periods.",
-    action: "Import DRE",
+    title: "Estruturação da DRE",
+    subtitle: "Importe demonstrativos CSV/XLSX, mapeie contas e valide períodos.",
+    action: "Importar DRE",
   },
   assistant: {
-    title: "AI Assistant",
-    subtitle: "Contextual hypotheses grounded in verified company data.",
-    action: "New thread",
+    title: "Assistente de IA",
+    subtitle: "Hipóteses contextualizadas baseadas em dados verificados da empresa.",
+    action: "Nova conversa",
   },
 };
 
@@ -136,7 +136,7 @@ export function AppShell() {
   if (loading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#ECECE7] text-sm text-[#6B7280]">
-        Loading session...
+        Carregando sessão...
       </div>
     );
   }
@@ -156,9 +156,9 @@ export function AppShell() {
       <FloatingHeader
         activeTab={activeTab}
         onTabChange={setActiveTab}
-        onNewAction={() => showToast("Action queued: New company draft (mock).")}
-        onSearchClick={() => showToast("Quick search (⌘K) will be wired in Stage 04.")}
-        onNotificationsClick={() => showToast("2 diagnostics are waiting for review.")}
+        onNewAction={() => showToast("Ação registrada: rascunho de nova empresa (mock).")}
+        onSearchClick={() => showToast("Busca rápida (⌘K) será conectada em breve.")}
+        onNotificationsClick={() => showToast("2 diagnósticos aguardando revisão.")}
         onSignOut={configured && user ? () => void signOut() : undefined}
         userEmail={user?.email ?? null}
       />
@@ -166,9 +166,9 @@ export function AppShell() {
       <main className="mx-auto max-w-[1360px] px-4 pt-8 sm:px-6 lg:px-8">
         {!configured && (
           <div className="mb-6 rounded-2xl border border-[#5B21B6]/20 bg-[#F3EFFF] px-4 py-2.5 text-xs text-[#4C1D95]">
-            Preview mode: Supabase env vars are not set yet. Configure{" "}
-            <code className="font-semibold">apps/web/.env.local</code> to enable consultant sign-in
-            and live persistence.
+            Modo preview: as variáveis do Supabase ainda não foram definidas. Configure{" "}
+            <code className="font-semibold">apps/web/.env.local</code> para ativar login do
+            consultor e persistência real.
           </div>
         )}
         {/* Page Header */}

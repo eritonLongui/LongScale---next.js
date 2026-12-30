@@ -96,10 +96,10 @@ export function DreView({ companies, savedPeriods, onSavePeriod, onNotify }: Dre
       <article className="rounded-[24px] bg-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div>
-            <h2 className="text-lg font-semibold text-[#111111]">Import DRE (CSV / XLSX)</h2>
+            <h2 className="text-lg font-semibold text-[#111111]">Importar DRE (CSV / XLSX)</h2>
             <p className="mt-0.5 text-xs text-[#6B7280]">
-              Map imported accounts to canonical categories and review validation alerts before
-              saving.
+              Mapeie as contas importadas para as categorias canônicas e revise os alertas de
+              validação antes de salvar.
             </p>
           </div>
 
@@ -135,12 +135,12 @@ export function DreView({ companies, savedPeriods, onSavePeriod, onNotify }: Dre
               className="inline-flex items-center gap-1.5 rounded-full bg-[#F4F4F0] px-4 py-2 text-xs font-semibold text-[#111111] hover:bg-[#ECECE7]"
             >
               <Download className="h-3.5 w-3.5 text-[#5B21B6]" />
-              Template
+              Modelo
             </button>
 
             <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#5B21B6] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#4C1D95]">
               <Upload className="h-3.5 w-3.5" />
-              Import File
+              Importar Arquivo
               <input
                 type="file"
                 accept=".csv,.xlsx,.xls"
@@ -168,7 +168,7 @@ export function DreView({ companies, savedPeriods, onSavePeriod, onNotify }: Dre
                   }}
                   className="rounded-full bg-[#F4F4F0] px-3.5 py-1.5 text-xs font-semibold text-[#111111]"
                 >
-                  Cancel
+                  Cancelar
                 </button>
                 <button
                   type="button"
@@ -177,7 +177,7 @@ export function DreView({ companies, savedPeriods, onSavePeriod, onNotify }: Dre
                   className="inline-flex items-center gap-1.5 rounded-full bg-[#5B21B6] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-[#4C1D95] disabled:opacity-45"
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" />
-                  Confirm & Save Period
+                  Confirmar e Salvar Período
                 </button>
               </div>
             </div>
@@ -336,11 +336,11 @@ export function DreView({ companies, savedPeriods, onSavePeriod, onNotify }: Dre
 
       {/* Saved Periods */}
       <article className="rounded-[24px] bg-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
-        <h3 className="text-base font-semibold text-[#111111]">Saved DRE Periods</h3>
+        <h3 className="text-base font-semibold text-[#111111]">Períodos de DRE Salvos</h3>
         {companyPeriods.length === 0 ? (
           <p className="mt-2 text-xs text-[#6B7280]">
-            No DRE periods saved for this company yet. Download the template or import a CSV/XLSX
-            file above.
+            Nenhum período de DRE salvo para esta empresa ainda. Baixe o modelo ou importe um
+            arquivo CSV/XLSX acima.
           </p>
         ) : (
           <div className="mt-4 space-y-3">

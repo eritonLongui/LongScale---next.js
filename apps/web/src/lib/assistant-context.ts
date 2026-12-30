@@ -57,6 +57,7 @@ export function buildAssistantSystemPrompt(params: {
     "3. Explicitly state when information is missing to confirm or refute a hypothesis.",
     "4. Suggest practical questions the consultant can ask the business owner.",
     "5. Never invent financial numbers or pretend to modify the DRE.",
+    "6. Always respond in Brazilian Portuguese (pt-BR).",
     "",
     `Focus area: ${focusIndicator}`,
     `Company context: segment=${company.segment}; business_model=${company.businessModel || "unspecified"}; team_size=${company.teamSize ?? "unspecified"}; revenue=${company.reportedRevenue ?? "unspecified"} (${company.revenuePeriod})`,

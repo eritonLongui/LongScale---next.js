@@ -18,41 +18,41 @@ export interface CanonicalDreCategory {
 }
 
 export const CANONICAL_DRE_CATEGORIES: CanonicalDreCategory[] = [
-  { id: "gross_revenue", label: "Gross Revenue", group: "revenue", expectedSign: "positive" },
+  { id: "gross_revenue", label: "Receita Bruta", group: "revenue", expectedSign: "positive" },
   {
     id: "deductions_taxes",
-    label: "Sales Deductions & Taxes",
+    label: "Deduções e Impostos sobre Vendas",
     group: "revenue",
     expectedSign: "negative",
   },
-  { id: "cogs", label: "COGS / CMV / CSP", group: "cost", expectedSign: "negative" },
-  { id: "payroll", label: "Payroll & Benefits", group: "expense", expectedSign: "negative" },
+  { id: "cogs", label: "CMV / CPV / CSP", group: "cost", expectedSign: "negative" },
+  { id: "payroll", label: "Folha e Encargos", group: "expense", expectedSign: "negative" },
   {
     id: "marketing_sales",
-    label: "Marketing & Sales Expenses",
+    label: "Marketing e Vendas",
     group: "expense",
     expectedSign: "negative",
   },
   {
     id: "operating_expenses",
-    label: "General Operating Expenses",
+    label: "Despesas Operacionais Gerais",
     group: "expense",
     expectedSign: "negative",
   },
   {
     id: "depreciation_amortization",
-    label: "Depreciation & Amortization",
+    label: "Depreciação e Amortização",
     group: "expense",
     expectedSign: "negative",
   },
   {
     id: "financial_result",
-    label: "Financial Result (Net)",
+    label: "Resultado Financeiro (Líquido)",
     group: "financial",
     expectedSign: "either",
   },
-  { id: "income_taxes", label: "Income Taxes (IRPJ/CSLL)", group: "tax", expectedSign: "negative" },
-  { id: "ignore", label: "Ignore / Subtotal Row", group: "meta", expectedSign: "either" },
+  { id: "income_taxes", label: "Impostos sobre o Lucro (IRPJ/CSLL)", group: "tax", expectedSign: "negative" },
+  { id: "ignore", label: "Ignorar / Subtotal", group: "meta", expectedSign: "either" },
 ];
 
 export interface DreLineDraft {

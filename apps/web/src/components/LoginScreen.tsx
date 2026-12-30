@@ -31,19 +31,19 @@ export function LoginScreen() {
           </div>
           <div>
             <h1 className="text-lg font-semibold tracking-tight text-[#111111]">LongScale</h1>
-            <p className="text-xs text-[#6B7280]">Internal Financial Advisory</p>
+            <p className="text-xs text-[#6B7280]">Consultoria Financeira Interna</p>
           </div>
         </div>
 
-        <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">Sign in</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-[#111111]">Entrar</h2>
         <p className="mt-1 text-xs text-[#6B7280]">
-          Access is restricted to the authorized consultant account.
+          Acesso restrito à conta de consultor autorizada.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
             <label htmlFor="email" className="mb-1.5 block text-xs font-medium text-[#111111]">
-              Email
+              E-mail
             </label>
             <input
               id="email"
@@ -52,14 +52,14 @@ export function LoginScreen() {
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="consultant@example.com"
+              placeholder="consultor@exemplo.com"
               className="w-full rounded-full border border-[#ECECE7] bg-[#F4F4F0] px-4 py-2.5 text-sm text-[#111111] outline-none transition focus:border-[#5B21B6] focus:bg-white"
             />
           </div>
 
           <div>
             <label htmlFor="password" className="mb-1.5 block text-xs font-medium text-[#111111]">
-              Password
+              Senha
             </label>
             <input
               id="password"
@@ -88,7 +88,7 @@ export function LoginScreen() {
             className="flex w-full items-center justify-center gap-2 rounded-full bg-[#5B21B6] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(91,33,182,0.28)] transition hover:bg-[#4C1D95] disabled:opacity-60"
           >
             <Lock className="h-4 w-4" />
-            {submitting ? "Signing in..." : "Sign in"}
+            {submitting ? "Entrando..." : "Entrar"}
           </button>
         </form>
       </div>

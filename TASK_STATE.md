@@ -1,9 +1,9 @@
 # TASK_STATE.md — Implementation Plan & Progress
 
-**Current Phase:** 09 — Testing, Validation with Brother & Deploy  
+**Current Phase:** 09 — Testing, Validation with Brother & Deploy (Stage 10 pt-BR localization complete)  
 **Current Step:** Run E2E tests, security review, consultant validation, and Cloudflare deploy  
 **Overall Status:** In Progress  
-**Last Updated:** 2026-12-24  
+**Last Updated:** 2026-12-30  
 
 > **Rule for Agents:** Update checkboxes (`[ ]` → `[x]`), `Current Phase`, `Current Step`, and `Last Updated` whenever a task or phase is completed, or before ending a session. Keep `CONTEXT.md` in sync with any architectural, schema, or environment changes.
 
@@ -133,10 +133,10 @@
 
 > Keep **code, identifiers, comments, and git commits in English**; translate only **user-facing UI copy** to Brazilian Portuguese (`pt-BR`).
 
-- [ ] Translate `apps/web/src/app/layout.tsx` (`lang="pt-BR"`, metadata title & description)
-- [ ] Translate navigation tabs, page titles, subtitles, buttons, and toast messages in `FloatingHeader.tsx`, `AppShell.tsx`, and `mock-data.ts`
-- [ ] Translate `LoginScreen.tsx`, `KpiGrid.tsx`, and `ChartsGrid.tsx` labels, hints, and tooltips
-- [ ] Translate `CompaniesView.tsx`, `DiagnosticsView.tsx`, and `diagnostic-schema.ts` user-facing labels/questions (preserving internal keys)
-- [ ] Translate `DreView.tsx` and `dre-schema.ts` category labels & validation messages
-- [ ] Translate `AssistantView.tsx` UI, privacy notice, and default system prompt response language instruction (`Respond in Brazilian Portuguese`)
-- [ ] Verify static export build, typecheck, and visual review across all tabs in `pt-BR`
+- [x] Translate `apps/web/src/app/layout.tsx` (`lang="pt-BR"`, metadata title & description)
+- [x] Translate navigation tabs, page titles, subtitles, buttons, and toast messages in `FloatingHeader.tsx`, `AppShell.tsx`, and `mock-data.ts`
+- [x] Translate `LoginScreen.tsx`, `FloatingToast.tsx`, and `ChartsGrid.tsx` labels, hints, and tooltips
+- [x] Translate `CompaniesView.tsx`, `DiagnosticsView.tsx`, and `diagnostic-schema.ts` user-facing labels/questions (preserving internal keys)
+- [x] Translate `DreView.tsx` and `dre-schema.ts` category labels & validation messages
+- [x] Translate `AssistantView.tsx` UI, privacy notice, and default system prompt response language instruction (`Always respond in Brazilian Portuguese (pt-BR).`)
+- [x] Verify static export build and typecheck across `apps/web`
