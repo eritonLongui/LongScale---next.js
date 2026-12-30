@@ -11,6 +11,7 @@
     "dev": "npm run dev -w apps/web",
     "dev:gateway": "npm run dev -w apps/ai-gateway",
     "build": "npm run build -w packages/financial-engine && npm run build -w apps/web && npm run build -w apps/ai-gateway",
+    "build:web": "npm run build -w packages/financial-engine && npm run build -w apps/web",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "lint": "npm run lint --workspaces --if-present",
     "test": "npm run test -w packages/financial-engine",
